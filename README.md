@@ -7,3 +7,7 @@ GitHub Pages publishes the main branch root. No dependencies, build system or pa
 
 ## Interactive OS playground
 The landing page is a shared in-memory browser model across four fictional devices and six products. Commands are parsed deterministically (not sent to an LLM); device actions, model routing and engineering integration are illustrative. The checkout fixture actually executes three JavaScript checks. Run browser-smoke.cjs on the development machine to exercise the story and state transitions.
+
+## Research-led landing page (v3)
+Audience: builders using multiple AI agents and devices. Promise: Never restart the task. The hero describes the pain (repeated context, switching machines, uncertain completion); the guided comparison illustrates how a persistent task contract helps. Counters are explicitly scripted scenario counts, not benchmark results. Eight executable browser tests compare original, incomplete and reviewed checkout fixtures. The companion window demonstrates actual same-origin localStorage synchronization, including reload and approval; it is not cross-device networking. Device orchestration is separately marked as a vision simulation, and the previous product playground remains at playground.html. The feedback choice is local-only; visitors may voluntarily create a GitHub issue. No analytics or live backend.
+Checks: landing-smoke.cjs, companion-smoke.cjs, browser-smoke.cjs (development machine with Edge and Playwright).
