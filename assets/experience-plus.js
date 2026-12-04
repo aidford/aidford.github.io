@@ -1,0 +1,10 @@
+(()=>{"use strict";
+const C=window.AidfordCore,F=window.AidfordFormula;const parse=C.parse,results=C.results;C.examples.formula=F.example;C.parse=t=>/^\s*поле\s*:/im.test(t)||/^\s*формула\s*:/im.test(t)?F.parse(t):parse(t);C.results=a=>a.kind==="formula"?F.results(a):results(a);window.AidfordHeroNote="Тесто для пиццы\n4 шарика по 280 г\nГидратация 70%\nСоль 2,5%\nДрожжи 0,3%";
+const $=id=>document.getElementById(id),a=C.parse(window.AidfordHeroNote),r=C.results(a);
+for(const [id,index] of [["hero-total",0],["hero-flour",1],["hero-water",2]])$(id).textContent=C.fmt(r[index].value)+" г";
+function replay(){const el=$("hero-demo");el.classList.remove("reveal");void el.offsetWidth;el.classList.add("reveal")}
+$("hero-replay").addEventListener("click",replay);replay();
+const timerKey="aidford.preview.timer.v1";let end=0;function read(){try{const v=Number(localStorage.getItem(timerKey));return Number.isFinite(v)&&v>0?v:0}catch{return 0}}function save(n){end=n;try{localStorage.setItem(timerKey,String(n))}catch{}render()}
+function render(){let sec=Math.max(0,Math.ceil((end-Date.now())/1000));$("timer-display").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");$("timer-status").textContent=sec>0?"Идёт отсчёт":end>0?"Время вышло":"Готов к запуску";$("timer-start").disabled=sec>0;$("timer-stop").disabled=!end}
+end=read();$("timer-start").addEventListener("click",()=>{const n=Number($("timer-minutes").value);if(!Number.isInteger(n)||n<1||n>720){$("timer-status").textContent="Введите 1–720 минут";return}save(Date.now()+n*60000)});$("timer-stop").addEventListener("click",()=>save(0));$("reset").addEventListener("click",()=>save(0));window.addEventListener("storage",e=>{if(e.key===timerKey){end=read();render()}});setInterval(render,250);render();
+})();
