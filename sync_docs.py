@@ -1,8 +1,8 @@
 """Publish only explicitly curated docs/PUBLIC.md from each product."""
 import base64, html, json, pathlib, subprocess
 root=pathlib.Path(__file__).resolve().parent
-names=['core','code','studio','mcp','projects','personal']
-titles={'core':'Core','code':'Code','studio':'Studio','mcp':'MCP','projects':'Projects','personal':'Personal · Kotyk'}
+names=['core','code','mcp','projects','personal']
+titles={'core':'Core','code':'Code','mcp':'MCP','projects':'Projects','personal':'Personal · Kotyk'}
 def get(path):
     return json.loads(subprocess.check_output(['gh','api',path],encoding='utf-8'))
 def render(md):
@@ -25,6 +25,6 @@ for n in names:
     source=f'https://github.com/aidford/{n}/blob/{commit}/docs/PUBLIC.md'
     pages[n]=page(titles[n],render(md)+f'<h2>Source</h2><p><a href="{source}">Canonical repository document ↗</a> · revision <code>{commit[:12]}</code>. Private repositories require access.</p>',n)
 for n,content in pages.items(): (out/(n+'.html')).write_text(content,encoding='utf-8')
-index='<div class="eyebrow">DOCUMENTATION / 06 PRODUCTS</div><h1>Build with Aidford.</h1><p>Canonical documentation lives in each product repository. This portal contains generated public documentation snapshots; internal documentation and private data are not published.</p>'+''.join(f'<a class="tile" href="{n}.html"><strong>{titles[n]} ↗</strong>Overview, setup, boundaries and development status</a>' for n in names)
+index='<div class="eyebrow">DOCUMENTATION / 05 PRODUCTS</div><h1>Build with Aidford.</h1><p>Canonical documentation lives in each product repository. This portal contains generated public documentation snapshots; internal documentation and private data are not published.</p>'+''.join(f'<a class="tile" href="{n}.html"><strong>{titles[n]} ↗</strong>Overview, setup, boundaries and development status</a>' for n in names)
 (out/'index.html').write_text(page('Documentation',index),encoding='utf-8')
-print('Generated six documentation pages and index')
+print('Generated five documentation pages and index')
