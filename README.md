@@ -18,3 +18,8 @@ Run node kotyk-live-smoke.cjs for the new responsive browser checks. The earlier
 
 ## Connect homepage
 The root landing offers EN/UK/RU interactive fixture-based demos, including test downloads, approval/rejection, diagnostic examples and browser-local preferences. Proposed prices are not live subscriptions. The previous Kotyk landing is preserved at living-demo.html. Run node connect-smoke.cjs for browser checks.
+
+## Hands homepage
+The root landing (index.html with assets/hands.css, assets/hands.js and assets/hands-i18n.js) shows five scripted scenario chains on a phone mock-up and one end-to-end chain with the board and Aidford Code. Everything is a scripted demonstration in the browser: no AI, device, home, phone or messaging integration runs on the public site, and some of the shown chains are still in development. Proposed prices are not live subscriptions.
+Languages: English, Ukrainian and French are offered in the switcher and picked from the browser's language list (first match, English otherwise); the visitor's own choice is kept in localStorage. Russian texts stay in the dictionary but are not listed and never picked automatically; they open only with ?lang=ru. All texts live in assets/hands-i18n.js and every language must keep the same shape.
+There is no build step: the page markup sits in template elements in index.html and is rendered by the small runtime in assets/hands.js. Bump the ?v= suffix on the three asset links when those files change. The previous Connect homepage is preserved at connect.html. Run node hands-smoke.cjs for the browser checks; connect-smoke.cjs now targets connect.html.

@@ -12,7 +12,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'C:/work/local-ai/ag
    return fs.existsSync(f)&&fs.statSync(f).isFile()?r.fulfill({body:fs.readFileSync(f),contentType:'text/html; charset=utf-8'}):r.fulfill({status:404});
   });
   const p=await context.newPage(), errors=[];p.on('pageerror',e=>errors.push(e.message));
-  await p.goto('https://aidford.test/');
+  await p.goto('https://aidford.test/connect.html');
   for(const lang of ['en','uk','ru']){
    await p.locator('[data-lang="'+lang+'"]').click();
    assert.equal(await p.locator('html').getAttribute('lang'),lang);
