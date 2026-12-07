@@ -229,7 +229,8 @@
     constructor() { super(); this.state = { t: 0 }; }
     mounted() {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      setInterval(() => this.setState({ t: this.state.t + 1 }), 520);
+      // The wave moves only while this screen is the one shown in the phone.
+      setInterval(() => { if (this.props.live !== 'no' && !document.hidden) this.setState({ t: this.state.t + 1 }); }, 520);
     }
     renderVals() {
       const base = [13, 28, 44, 22, 13, 28, 44, 22, 62, 78, 56, 22, 13, 28, 44, 22, 13, 28, 44];
@@ -238,7 +239,7 @@
         const k = 0.55 + 0.45 * Math.abs(Math.sin(t * 0.8 + i * 0.75));
         const p = i / 18;
         const r = Math.round(138 - 11 * p), g = Math.round(180 + 31 * p), b = Math.round(248 - 56 * p);
-        return { h: Math.max(6, Math.round(h * k)), c: 'rgb(' + r + ',' + g + ',' + b + ')', g: 'rgba(' + r + ',' + g + ',' + b + ',0.35)' };
+        return { b: h, k: k.toFixed(3), c: 'rgb(' + r + ',' + g + ',' + b + ')', g: 'rgba(' + r + ',' + g + ',' + b + ',0.35)' };
       });
       const p = this.props.pressed || 'none';
       const hl = (k, idle) => (p === k ? '#8ab4f8' : idle);
@@ -355,23 +356,30 @@
   ];
 
   class Main extends Part {
-    constructor() { super(); this.state = { idx: 0, step: 4, b: 7, playing: true }; }
+    constructor() { super(); this.state = { idx: 0, step: 4, b: 7, playing: true }; this.seen = { live: true, together: true }; }
 
     mounted() {
       this.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (this.still) { this.setState({ playing: false }); return; }
       this.setState({ step: 0, b: 0 });
+      // Each demo advances only while it is on screen.
+      if ('IntersectionObserver' in window) {
+        const watch = new IntersectionObserver((list) => list.forEach((e) => { this.seen[e.target.id] = e.isIntersecting; }));
+        Object.keys(this.seen).forEach((id) => { const el = document.getElementById(id); if (el) watch.observe(el); });
+      }
       setInterval(() => this.tick(), 1700);
     }
 
     tick() {
-      if (!this.state.playing) return;
-      let idx = this.state.idx;
-      let step = this.state.step + 1;
-      let b = this.state.b + 1;
-      if (step > 6) { step = 0; idx = (idx + 1) % CHAIN.length; }
-      if (b > 10) b = 0;
-      this.setState({ idx: idx, step: step, b: b });
+      if (!this.state.playing || document.hidden) return;
+      const next = {};
+      if (this.seen.live) {
+        next.idx = this.state.idx;
+        next.step = this.state.step + 1;
+        if (next.step > 6) { next.step = 0; next.idx = (next.idx + 1) % CHAIN.length; }
+      }
+      if (this.seen.together) next.b = this.state.b >= 10 ? 0 : this.state.b + 1;
+      if (next.step !== undefined || next.b !== undefined) this.setState(next);
     }
 
     pick(i) { this.setState({ idx: i, step: this.still ? 4 : 0 }); }
@@ -521,7 +529,7 @@
         langs: langs,
         tabs: tabs, head: C.head,
         ph: {
-          homeVis: scr === 'home' ? 'visible' : 'hidden', homeDl: scr === 'home' ? '0s' : '0.6s',
+          homeVis: scr === 'home' ? 'visible' : 'hidden', homeDl: scr === 'home' ? '0s' : '0.6s', homeLive: scr === 'home' ? 'yes' : 'no',
           pressed: st.step === 0 ? C.press : 'none',
           talkOp: talkL.op, talkTf: talkL.tf, talkVis: talkL.vis, talkDur: talkL.dur,
           houseOp: houseL.op, houseTf: houseL.tf, houseVis: houseL.vis, houseDur: houseL.dur,

@@ -114,7 +114,12 @@ const lang = (page) => page.locator('html').getAttribute('lang');
     {
       const {context, page, errors} = await open(browser, {locale: 'en-US', reducedMotion: 'no-preference', viewport: {width: 390, height: 900}});
       await page.waitForFunction(() => document.querySelector('#live').parentNode.querySelector('[aria-current="step"]'), null, {timeout: 8000});
+      // The second demo is below the fold: it must wait until it is on screen.
+      await page.waitForTimeout(2500);
+      assert.equal(await page.locator('#together [aria-current="step"]').count(), 0, 'off-screen demo must not advance');
+      await page.locator('#together').scrollIntoViewIfNeeded();
       await page.waitForFunction(() => document.querySelector('#together [aria-current="step"]'), null, {timeout: 8000});
+      await page.locator('#live').scrollIntoViewIfNeeded();
       const pause = page.locator('#live button.btn-s[aria-pressed]');
       await pause.click();
       assert.equal(await pause.getAttribute('aria-pressed'), 'true');
