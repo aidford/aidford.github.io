@@ -15,3 +15,6 @@ Checks: landing-smoke.cjs, companion-smoke.cjs, browser-smoke.cjs (development m
 ## Kotyk interactive landing
 The main landing (index.html) recreates the approved Kotyk design with the illustrated mascot, live browser-side pizza and maintenance calculations, a virtual phone sequence, note-to-calculator template builder, persistent preference profiles, shared demo device state and a deterministic chat. Device actions and phone screens are simulations; no real AI, Android, bank, messaging or home integrations run on the public site. The sample data is illustrative. No private data is transmitted. The previous landing is preserved at personal-preview.html and the engineering playground at playground.html.
 Run node kotyk-live-smoke.cjs for the new responsive browser checks. The earlier landing and companion tests now target personal-preview.html.
+
+## Connect homepage
+The root landing offers EN/UK/RU interactive fixture-based demos, including test downloads, approval/rejection, diagnostic examples and browser-local preferences. Proposed prices are not live subscriptions. The previous Kotyk landing is preserved at living-demo.html. Run node connect-smoke.cjs for browser checks.
