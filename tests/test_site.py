@@ -143,10 +143,16 @@ def test_custom_domain_is_aidford_com():
     assert (ROOT / "CNAME").read_text(encoding="utf-8").strip() == "aidford.com"
 
 
-def test_try_buttons_open_the_assistant_in_telegram():
-    tries = [a for tag, a in homepage_tags() if tag == "a" and "btn-p" in a.get("class", "")
-             and a.get("href", "").startswith("https://t.me/")]
+def test_primary_buttons_download_android_apk():
+    import hashlib
+    import zipfile
+    tries = [a for tag, a in homepage_tags() if tag == "a" and "btn-p" in a.get("class", "").split()
+             and a.get("href") == "downloads/aidford-android.apk"]
     assert len(tries) == 3, tries
-    for a in tries:
-        assert re.fullmatch(r"https://t\.me/jarvispointbot\?start=join-[A-Za-z0-9_-]{12,59}", a["href"]), a["href"]
-        assert a.get("target") == "_blank" and "noopener" in a.get("rel", "")
+    assert all(a.get("download") == "Aidford.apk" for a in tries)
+    assert not any(a.get("href", "").startswith("https://t.me/") for tag, a in homepage_tags() if tag == "a")
+    apk = ROOT / "downloads/aidford-android.apk"
+    assert hashlib.sha256(apk.read_bytes()).hexdigest() == apk.with_suffix(".apk.sha256").read_text(encoding="ascii").split()[0]
+    with zipfile.ZipFile(apk) as archive:
+        assert archive.testzip() is None
+        assert "AndroidManifest.xml" in archive.namelist()
