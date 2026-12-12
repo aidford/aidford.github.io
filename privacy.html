@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy policy | Aidford</title><meta name="description" content="How the Aidford app and the Aidford plugins for Hermes handle your data."><link rel="stylesheet" href="assets/site.css"><link rel="icon" href="assets/logo.svg"></head><body><header><a class="brand" href="./"><img src="assets/logo.svg" alt="">aidford<span>.</span></a><nav><a href="./">Home</a><a href="docs/">Docs</a><a href="https://github.com/aidford">GitHub ↗</a></nav></header><main class="doc-layout"><article class="doc"><h1>Privacy policy</h1>
+<p>Updated 12 December 2026</p>
+
+<p>Aidford is a personal assistant. It is an app for your phone and a set of plugins for <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>, an assistant server that you run yourself. This policy covers the Aidford Android app (<code>app.aidford.app</code>) and the Aidford plugins for Hermes.</p>
+
+<h2>The short version</h2>
+<ul>
+<li>The app talks only to your own Hermes server, at the address you enter. Aidford runs no central server that collects your data.</li>
+<li>Your boards, notes, chats, passwords and documents are stored on your server, not with us.</li>
+<li>There are no ads, no analytics and no tracking in the app.</li>
+<li>We do not sell your data or share it with anyone.</li>
+<li>Some features send data from your server to an outside service, such as an AI model or Google Calendar. This happens only if you set that service up on your server, and that service's own rules apply.</li>
+</ul>
+
+<h2>What the app sends to your server</h2>
+<p><strong>Sign-in.</strong> You sign in to your own Hermes server. The app keeps the session on the phone so you stay signed in.</p>
+<p><strong>Chat and voice.</strong> What you type goes to your server. When you use voice, the app records audio only while you hold the microphone, sends the recording to your server, and the server turns it into text with the speech service you set up there.</p>
+<p><strong>Notifications.</strong> Only if you give the app notification access in Android settings. The app then sends the title, text and app name of your phone's notifications to your server, so the assistant can sort them and tell you what matters. You can turn this off at any time in Android settings.</p>
+<p><strong>Phone control.</strong> If you have turned on wireless debugging on the phone, the app can connect your server to it through a secure link, so your assistant can do things on the phone for you. Android asks you to approve the server's key first. You can switch this off in the app's settings.</p>
+<p><strong>Passwords and documents (Ключница).</strong> They are kept in an encrypted KeePass database on your server. The app opens them only after you unlock it with your fingerprint or screen lock.</p>
+
+<h2>Outside services your server may use</h2>
+<p><strong>AI models.</strong> When the assistant answers you or sorts your notifications, your server sends the needed text to the AI model provider that you chose in its settings. What that provider does with it is set by its own terms.</p>
+<p><strong>Google Calendar.</strong> If you connect Google Calendar, your server asks Google for access to your calendar. It uses this access only to create its own "Boards" calendar and to keep its events in step with your board cards that have a due date. If you move an event in that calendar, the card's due date changes too.</p>
+<ul>
+<li>Your Google sign-in token and calendar data are stored only on your own server.</li>
+<li>We do not sell this data, share it with third parties, use it for advertising, or use it to train AI models.</li>
+<li>Aidford's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+<li>You can disconnect at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Deleting the "Boards" calendar removes the synced events.</li>
+</ul>
+
+<h2>Keeping and deleting your data</h2>
+<p>Your data stays on your server for as long as you keep it there. You delete it on your server. Uninstalling the app removes what it stored on the phone.</p>
+
+<h2>Children</h2>
+<p>Aidford is not meant for children under 13.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be posted on this page with a new date.</p>
+
+<h2>Contact</h2>
+<p>Questions: open an issue at <a href="https://github.com/aidford">github.com/aidford</a>.</p>
+</article></main><footer><small>Aidford</small><a href="./">Home ↗</a></footer></body></html>
