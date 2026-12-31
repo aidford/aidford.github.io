@@ -143,16 +143,31 @@ def test_custom_domain_is_aidford_com():
     assert (ROOT / "CNAME").read_text(encoding="utf-8").strip() == "aidford.com"
 
 
-def test_primary_buttons_download_android_apk():
-    import hashlib
-    import zipfile
-    tries = [a for tag, a in homepage_tags() if tag == "a" and "btn-p" in a.get("class", "").split()
-             and a.get("href") == "downloads/aidford-android.apk"]
-    assert len(tries) == 3, tries
-    assert all(a.get("download") == "Aidford.apk" for a in tries)
-    assert not any(a.get("href", "").startswith("https://t.me/") for tag, a in homepage_tags() if tag == "a")
-    apk = ROOT / "downloads/aidford-android.apk"
-    assert hashlib.sha256(apk.read_bytes()).hexdigest() == apk.with_suffix(".apk.sha256").read_text(encoding="ascii").split()[0]
-    with zipfile.ZipFile(apk) as archive:
-        assert archive.testzip() is None
-        assert "AndroidManifest.xml" in archive.namelist()
+def test_primary_buttons_use_official_google_play():
+    play_url = "https://play.google.com/apps/internaltest/4699795219931152355"
+    links = [a for tag, a in homepage_tags() if tag == "a"]
+    primary = [a for a in links if "btn-p" in a.get("class", "").split() and a.get("href") != "docs/"]
+    assert len(primary) == 3, primary
+    assert all(a.get("href") == play_url for a in primary), primary
+    assert len([a for a in links if a.get("href") == play_url]) == 4
+    assert all("download" not in a for a in primary)
+    assert not any(a.get("href", "").startswith("https://t.me/") for a in links)
+    assert not any(re.search(r"\.apk(?:[?#]|$)", a.get("href", ""), re.I) for a in links)
+
+
+def test_windows_preview_uses_official_release_asset():
+    windows_url = (
+        "https://github.com/aidford/aidford.github.io/releases/download/"
+        "windows-v31-42b5a6f/Aidford-Windows-V31-42b5a6f.zip"
+    )
+    links = [a for tag, a in homepage_tags() if tag == "a"]
+    previews = [a for a in links if a.get("href") == windows_url]
+    assert len(previews) == 3, previews
+    assert sum("btn-s" in a.get("class", "").split() for a in previews) == 2
+    assert all("download" not in a for a in previews)
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert page.count("{{t.ctaWindows}}") == 2
+    assert page.count("{{t.ctaWindowsAvailability}}") == 2
+    assert "Windows preview (ZIP)</a> — temporary phone QR sign-in; unsigned; no automatic updates." in page
+    data = load_i18n()
+    assert all(data[lang]["ctaWindowsAvailability"] for lang in LANGUAGES)
