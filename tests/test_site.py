@@ -158,7 +158,7 @@ def test_primary_buttons_use_official_google_play():
 def test_windows_preview_uses_official_release_asset():
     windows_url = (
         "https://github.com/aidford/aidford.github.io/releases/download/"
-        "windows-v31-42b5a6f/Aidford-Windows-V31-42b5a6f.zip"
+        "windows-v32-99d8e075/Aidford-Windows-V32-99d8e075.zip"
     )
     links = [a for tag, a in homepage_tags() if tag == "a"]
     previews = [a for a in links if a.get("href") == windows_url]
