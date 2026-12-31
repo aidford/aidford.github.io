@@ -158,7 +158,7 @@ def test_primary_buttons_use_official_google_play():
 def test_windows_preview_uses_official_release_asset():
     windows_url = (
         "https://github.com/aidford/aidford.github.io/releases/download/"
-        "windows-v32-99d8e075/Aidford-Windows-V32-99d8e075.zip"
+        "windows-v33-4fd291b2/Aidford-Windows-V33-4fd291b2.zip"
     )
     links = [a for tag, a in homepage_tags() if tag == "a"]
     previews = [a for a in links if a.get("href") == windows_url]
@@ -168,6 +168,14 @@ def test_windows_preview_uses_official_release_asset():
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     assert page.count("{{t.ctaWindows}}") == 2
     assert page.count("{{t.ctaWindowsAvailability}}") == 2
-    assert "Windows preview (ZIP)</a> — temporary phone QR sign-in; unsigned; no automatic updates." in page
+    assert "Windows V33 preview (ZIP)</a> — phone QR sign-in; direct Google sign-in not configured; unsigned; manual updates." in page
     data = load_i18n()
-    assert all(data[lang]["ctaWindowsAvailability"] for lang in LANGUAGES)
+    expected_disclosures = {
+        "en": "Phone QR sign-in · direct Google sign-in not configured · unsigned · manual updates",
+        "uk": "Вхід через QR із телефона · прямий вхід через Google ще не налаштовано · без підпису · ручне оновлення",
+        "fr": "Connexion par QR depuis le téléphone · connexion Google directe non configurée · non signé · mise à jour manuelle",
+        "ru": "Вход по QR с телефона · прямой вход через Google ещё не настроен · без подписи · ручное обновление",
+    }
+    assert {lang: data[lang]["ctaWindowsAvailability"] for lang in LANGUAGES} == expected_disclosures
+    assert all("V33" in data[lang]["ctaWindows"] for lang in LANGUAGES)
+    assert "assets/hands-i18n.js?v=6" in page
